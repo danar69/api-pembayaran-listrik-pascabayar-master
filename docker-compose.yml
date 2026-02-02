@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: api-pembayaran-listrik
+    ports:
+      - '7070:7070'
+    environment:
+      - PORT=7070
+      - NODE_ENV=production
+      - ENABLE_SWAGGER=true
+      # Neon.tech Database Configuration
+      - DATABASE_URL=postgresql://neondb_owner:npg_NqIB3xpe4rhl@ep-proud-recipe-ahu8soek-pooler.c-3.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+      - DATABASE_URL_UNPOOLED=postgresql://neondb_owner:npg_NqIB3xpe4rhl@ep-proud-recipe-ahu8soek-pooler.c-3.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+      - PGHOST=ep-proud-recipe-ahu8soek-pooler.c-3.us-east-1.aws.neon.tech
+      - PGUSER=neondb_owner
+      - PGDATABASE=neondb
+      - PGPASSWORD=npg_NqIB3xpe4rhl
+      # JWT Configuration
+      - JWT_SECRET=27163b1a8503a8d7a8e9765b6674cff49c7f9f45507996aee1a30762ebf45cebaeaf99513db120950603fb22322dacc3c98570fe2d96bdfa461a0ec1d1a7a687
+      - JWT_EXPIRE_IN=1d
+    restart: unless-stopped
